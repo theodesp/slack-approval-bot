@@ -1,0 +1,34 @@
+schema: spec-driven
+
+context: |
+  Open source Slack approval bot. A reusable human-approval step for AI agents.
+  Language and library: Python with Slack Bolt.
+  Any agent can submit a pending action with a title, details and a callback.
+  Approvers use Approve and Reject buttons in Slack.
+  Nothing runs until a person approves. This rule is enforced in code, not only in prompts.
+  Every decision is saved to a local SQLite log with who clicked and when.
+  A pending action expires after a set time and counts as rejected.
+  Tests use fake data only. No real tokens, workspace IDs or channel names in the repo.
+  Secrets come from environment variables. Provide a .env.example.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
